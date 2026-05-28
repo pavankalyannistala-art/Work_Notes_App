@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Kanban Board</title>
+    <!-- Modern Typeface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- SockJS and STOMP for WebSockets -->
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-left">
+                <div class="logo"></div>
+                <h1>SyncBoard</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-primary" onclick="openAndFocusNewTaskInput()">+ New Task</button>
+            </div>
+        </header>
+
+        <!-- New Task Inline Input (Hidden by default) -->
+        <div id="new-task-container" class="new-task-form hidden">
+            <input type="text" id="new-task-title" placeholder="To Do: Add a title..." autocomplete="off"/>
+            <button class="btn btn-sm" onclick="submitNewTask()">Add</button>
+            <button class="btn btn-sm btn-text" onclick="closeNewTaskInput()">Cancel</button>
+        </div>
+
+        <div class="board">
+            <!-- TODO Column -->
+            <div class="column" id="column-TODO" data-status="TODO">
+                <div class="column-header">
+                    <h2>To Do</h2>
+                    <span class="task-count" id="count-TODO">0</span>
+                </div>
+                <div class="column-content" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <!-- Tasks injected here -->
+                </div>
+            </div>
+
+            <!-- IN PROGRESS Column -->
+            <div class="column" id="column-IN_PROGRESS" data-status="IN_PROGRESS">
+                <div class="column-header">
+                    <h2 class="in-progress">In Progress</h2>
+                    <span class="task-count" id="count-IN_PROGRESS">0</span>
+                </div>
+                <div class="column-content" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <!-- Tasks injected here -->
+                </div>
+            </div>
+
+            <!-- DONE Column -->
+            <div class="column" id="column-DONE" data-status="DONE">
+                <div class="column-header">
+                    <h2 class="done">Done</h2>
+                    <span class="task-count" id="count-DONE">0</span>
+                </div>
+                <div class="column-content" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <!-- Tasks injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template for a task card -->
+    <template id="task-template">
+        <div class="task-card" draggable="true" ondragstart="drag(event)">
+            <div class="task-header">
+                <span class="task-title"></span>
+                <button class="btn-icon delete-btn" onclick="deleteTask(event)" title="Delete Task">&times;</button>
+            </div>
+            <p class="task-desc"></p>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
